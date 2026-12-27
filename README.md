@@ -2,7 +2,8 @@
 
 - **Name:** NANA YAA BOADIWAA ATAKORA
 - **Student ID:** 22444092
-- **GitHub Repository:** https://github.com<yaa24>/dcit201-assignment1-java-22444092
+- **GitHub Repository:** https://github.com/yaa24/dcit201-assignment1-java-22444092
+
 
 ---
 
@@ -65,7 +66,53 @@ If the balance were public, other parts of the program could modify it freely. F
 ---
 
 ## Question 2 — Inheritance (`q2-inheritance`)
-*(To be completed)*
+
+### Class Hierarchy
+```text
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+### Terminal Output
+```text
+=== Transport Vehicle Fare Breakdown (20.0 km trip) ===
+
+Reg: GB-7866-20 | Route: Adenta - Lapaz | Capacity: 20 seats | Base Fare: GHS 15.00 | Type: Trotro | Mate: Kofi
+Fare for 20 km: GHS 25.00
+
+Reg: GT-5430-22 | Route: Dodowa - Airport | Capacity: 4 seats | Base Fare: GHS 18.00 | Type: Taxi | Metered: Yes
+Fare for 20 km: GHS 68.00
+
+Reg: GZ-7790-24 | Route: Dansoman - Oyarifa | Capacity: 4 seats | Base Fare: GHS 20.00 | Type: Taxi | Metered: No
+Fare for 20 km: GHS 60.00
+
+Reg: GE-3041-23 | Route: Accra - Cape Coast | Capacity: 45 seats | Base Fare: GHS 50.00 | Type: Intercity Bus (AC)
+Fare for 20 km: GHS 88.80
+
+Reg: GN-9901-24 | Route: Accra - Tamale | Capacity: 30 seats | Base Fare: GHS 650.00 | Type: Intercity Bus (AC) | Class: VIP | Wi-Fi: Available
+Fare for 20 km: GHS 823.80
+
+PS C:\Users\nanay\OneDrive\Documents\DCIT201\DCIT201 ASSIGNMENT\dcit201-assignment1-java-22444092\q2-inheritance>
+
+```
+
+### Compiler Error When Overriding `getRegistrationNumber()`
+When attempting to override `getRegistrationNumber()` inside `Taxi`, the Java compiler stops with the following error:
+```text
+Taxi.java:33: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+public String getRegistrationNumber() {
+              ^
+  overridden method is final
+1 error
+PS C:\Users\nanay\OneDrive\Documents\DCIT201\DCIT201 ASSIGNMENT\dcit201-assignment1-java-22444092\q2-inheritance> 
+
+```
+
+**Explanation:** In `Vehicle`, `getRegistrationNumber()` is marked as `final`, which prevents any subclass from overriding or changing it. This ensures that a vehicle's registration number cannot be changed by subclasses.
+
 
 ---
 
