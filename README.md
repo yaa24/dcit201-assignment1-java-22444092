@@ -117,7 +117,35 @@ PS C:\Users\nanay\OneDrive\Documents\DCIT201\DCIT201 ASSIGNMENT\dcit201-assignme
 ---
 
 ## Question 3 — Polymorphism (`q3-polymorphism`)
-*(To be completed)*
+
+### Terminal Output
+=== 1. Staff Payroll Summary ===
+Nana Abena Owusu (EMP-101) - Employee | Pay: GHS 5200.00
+Kwabena Frimpong (EMP-102) - Hourly Employee | Pay: GHS 4837.50
+Christine Mensah (EMP-103) - Commission Employee | Pay: GHS 26652.00
+Asantewaa Amoateng (INT-201) - Intern (University of Ghana) | Pay: GHS 1350.00
+
+=== 2. Total Monthly Payroll ===
+Total Payroll: GHS 38039.50
+
+=== 3. Overloaded Bonus Calculations ===
+10% bonus for Kwabena Frimpong: GHS 483.75
+10% + GHS 500 fixed bonus for Christine Mensah: GHS 3165.20
+
+=== 4. Detailed Employee Descriptions ===
+Nana Abena Owusu is a Salaried Staff with a base pay of GHS 5200.00.
+Kwabena Frimpong is an Hourly Staff working 85.0 hrs at GHS 45.00/hr.
+Christine Mensah is a Commission Staff with GHS 18000.00 in sales (20% rate).
+Asantewaa Amoateng is an Intern from University of Ghana receiving a GHS 1350.00 stipend.
+PS C:\Users\nanay\OneDrive\Documents\DCIT201\DCIT201 ASSIGNMENT\dcit201-assignment1-java-22444092\q3-polymorphism> 
+
+**Explanation:** 
+•	Compile-time vs. Run-time Polymorphism:
+Compile-time polymorphism (method overloading) is demonstrated by the two calculateBonus() methods in Payroll, which have the same method name but accept different numbers of parameters ((Employee, double) vs. (Employee, double, double)). Java determines which one to execute during compilation based on the arguments supplied. Run-time polymorphism (method overriding) occurs when HourlyEmployee, CommissionEmployee, and Intern provide their own implementations of calculatePay() and getRole() inherited from the Employee superclass.
+
+•	How Dynamic Dispatch Works on e.calculatePay():
+In totalPayroll(Employee[]), all elements are saved as Employee references, even though they represent objects from different subclasses. When e.calculatePay() is invoked, the JVM determines the object's actual type and calls the corresponding overridden calculatePay() method from that subclass instead of the one defined in the Employee parent class.
+
 
 ---
 
