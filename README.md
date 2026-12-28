@@ -150,9 +150,45 @@ In totalPayroll(Employee[]), all elements are saved as Employee references, even
 ---
 
 ## Question 4 — Abstraction (`q4-abstraction`)
-*(To be completed)*
+
+### Terminal Output
+=== 1. Scheduling Notifications ===
+SMS scheduled for 2026-12-30 10:00 AM to 0249977643
+Email scheduled for 2026-12-30 10:00 AM to nanayaa@st.ug.edu.gh
+Email scheduled for 2026-12-30 10:00 AM to nanaboadiwaa.com
+SMS scheduled for 2026-12-30 10:00 AM to 0501234567
+
+=== 2. Sending All Notifications ===
+[SMS] To: 0249977643 | Message: Your DCIT 201 grade has been posted on Sakai.
+[EMAIL] To: nanayaa@st.ug.edu.gh | Subject: Assignment Receipt | Body: Your Assignment 2 submission was received.
+[PUSH: UG Mobile] To: device-token-7801 | Alert: Reminder: Online class starts in 18 minutes.
+Failed to send: Invalid recipient (nanaboadiwaa.com)
+[SMS] To: 0501234567 | Message: Dear Student, please ensure that your DCIT 201 Assignment 1 is complete and that all Java files compile successfully without package statements. Remember to upl...
+
+=== 3. Delivery & Schedule Status Check ===
+SMS 1 sent? true | Scheduled? true
+Email 1 sent? true | Scheduled? true
+Push 1 sent? true (Not Schedulable)
+Bad Email sent? false
+Long SMS sent? true
+PS C:\Users\nanay\OneDrive\Documents\DCIT201\DCIT201 ASSIGNMENT\dcit201-assignment1-java-22444092\q4-abstraction> 
+
+### Written Explanation
+- **Compiler Error When Instantiating `Notification`:**  
+  Trying to execute `new Notification("0241234567", "Hi")` stops compilation with the following error:
+  ```text
+  NotificationTest.java:9: error: Notification is abstract; cannot be instantiated
+          Notification test = new Notification("0241234567", "Hi");
+                              ^
+  1 error
+  ```
+  Because `Notification` is marked as `abstract` and declares unimplemented abstract methods (`validateRecipient()` and `deliver()`), Java does not allow creating an instance of it directly.
+
+- **Why `Notification` is an Abstract Class While `Schedulable` is an Interface:**  
+  Notification is designed as an abstract class because all notification types share similar properties (recipient, message, sent), constructor, and final send() method. This creates an "is-a" relationship. However, Schedulable is an interface because it represents an additional "can-do" feature that is only required by specific subclasses, namely SmsNotification and EmailNotification. PushNotification does not implement this interface since it is designed to send notifications immediately.
 
 ---
 
 ## AI Disclosure
-I used an AI tool to undersatnd certain OOP cocepts better, to double-check Java syntax rules, clarify assignment requirements and Markdown formatting for this README.
+
+I used an AI tool to better understand certain OOP concepts, verify Java syntax rules, clarify assignment requirements, and improve the Markdown formatting of this README.
